@@ -244,8 +244,17 @@ describe('swap destination verification', () => {
     const view = await nearProvider.status!({ depositAddress: 'dep-1' } as Quote);
     expect(view).toEqual({
       phase: 'done',
+      // stage and links come from the near intents progress steps (#3)
+      stage: 'sent',
       line: LINE_UNVERIFIED,
       destinationTxHash: HASH_0X,
+      links: [
+        {
+          label: 'destination tx',
+          hash: HASH_0X,
+          explorerUrl: 'https://basescan.org/tx/' + HASH_0X,
+        },
+      ],
     });
   });
 });
