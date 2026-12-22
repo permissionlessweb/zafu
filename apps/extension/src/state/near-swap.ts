@@ -113,6 +113,8 @@ export interface SwapStatusResponse {
     destinationChainTxHashes?: SwapTxHash[];
     nearTxHashes?: string[];
     intentHashes?: string[];
+    depositedAmount?: string;
+    refundedAmount?: string;
   };
 }
 
